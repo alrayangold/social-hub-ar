@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز السوشيال – حساباتي في مكان واحد</title>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--line:#2a2f4d;--tx:#eef0ff;--mut:#9aa0c3;--ac:#7c5cff;--ok:#2ecc71;--warn:#f5a623}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}main{max-width:900px;margin:auto;padding:12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;max-width:900px;margin:auto}
+nav button{flex:1;white-space:nowrap}
+button,.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#262b4a;color:var(--tx)}button.on{outline:2px solid #fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+textarea,input,select{width:100%;background:#0f1220;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:110px}label{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:#262b4a}
+.ok{background:#173d2a;color:var(--ok)}.warn{background:#44330f;color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pl{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.pl.sel{border-color:var(--ac);background:#221f44}.cnt{font-size:12px;color:var(--mut)}.over{color:#ff6b6b}
+small{color:var(--mut)}pre{white-space:pre-wrap;background:#0f1220;padding:8px;border-radius:8px;margin:6px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><h1>🌐 مركز السوشيال</h1><small>حساباتي أنا بس • كل المنصات ما عدا إنستجرام</small></header>
+<nav>
+<button data-t="compose" class="on">✍️ بوست جديد</button>
+<button data-t="queue" class="sec">🗓️ الجدول</button>
+<button data-t="accounts" class="sec">🔗 الحسابات</button>
+<button data-t="help" class="sec">ℹ️ إزاي يشتغل</button>
+</nav>
+<main>
+<section id="compose">
+ <div class="card">
+  <label>نص البوست</label>
+  <textarea id="txt" placeholder="اكتب البوست هنا..."></textarea>
+  <div class="row"><div style="flex:1"><label>عنوان (يوتيوب/ريديت/بنترست)</label><input id="title"></div>
+  <div style="flex:1"><label>رابط (اختياري)</label><input id="link" type="url" dir="ltr"></div></div>
+  <label>هاشتاجات</label><input id="tags" placeholder="تقنية، موبايل">
+  <label>المنصات</label><div class="row" id="pls"></div>
+  <div class="row" style="margin-top:10px">
+   <div style="flex:1"><label>موعد النشر (اختياري)</label><input id="when" type="datetime-local"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="save">💾 احفظ في الجدول</button><button class="sec" id="preview">👁️ عاين لكل منصة</button></div>
+ </div>
+ <div id="prev"></div>
+</section>
+<section id="queue" class="hide"><div id="qlist"></div>
+ <div class="card row"><button class="sec" id="exp">⬇️ تصدير نسخة احتياطية</button><label class="btn sec">⬆️ استيراد<input type="file" id="imp" class="hide" accept=".json"></label></div></section>
+<section id="accounts" class="hide"><div class="grid" id="acc"></div></section>
+<section id="help" class="hide">
+ <div class="card"><b>إيه اللي شغال دلوقتي؟</b>
+ <ul><li>تكتب البوست مرة، والموقع يجهزه لكل منصة بحدود الحروف بتاعتها.</li>
+ <li>زر «انشر» بيفتح شاشة النشر الرسمية للمنصة والنص جاهز (تويتر/X، فيسبوك، لينكدإن، تيليجرام، ريديت، ثريدز، بنترست). تضغط نشر بنفسك من حسابك.</li>
+ <li>المنصات اللي مفيهاش رابط جاهز (يوتيوب، تيك توك، سناب) بتنسخ النص وتفتح صفحة الرفع.</li>
+ <li>الجدول والبيانات محفوظة في متصفحك بس (مش بتتبعت لأي سيرفر). خد نسخة احتياطية من تبويب الجدول.</li></ul></div>
+ <div class="card"><b>إيه اللي لسه محتاج موافقتك؟</b>
+ <p>النشر التلقائي بدون ما تضغط (يعني الموقع ينشر لوحده في الميعاد) محتاج سيرفر + إنك تعمل تطبيق مطوّر على كل منصة وتوافق على الربط (OAuth). تفاصيل كل منصة في تبويب «الحسابات». الأسرار (مفاتيح التطبيقات) تتبعت عن طريق رابط خزنة آمن، مش في الشات.</p></div>
+</section>
+</main>
+<script>
+const P=[
+{id:"x",n:"X (تويتر)",e:"𝕏",max:280,url:(t,l)=>"https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+(l?"&url="+encodeURIComponent(l):""),api:"X Developer Portal: ادخل developer.x.com واعمل Project وApp بصلاحية Read and Write (OAuth 2.0). النشر عبر API متاح بخطة مدفوعة/محدودة حسب سياسة X الحالية.",portal:"https://developer.x.com"},
+{id:"fb",n:"فيسبوك",e:"📘",max:63000,url:(t,l)=>"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(l||"https://facebook.com")+"&quote="+encodeURIComponent(t),api:"Meta for Developers: اعمل تطبيق نوع Business، فعّل Facebook Login وصلاحيات pages_manage_posts للصفحات. النشر على الصفحات بس (مش البروفايل الشخصي) ومحتاج App Review.",portal:"https://developers.facebook.com"},
+{id:"yt",n:"يوتيوب",e:"▶️",max:5000,title:100,url:()=>"https://studio.youtube.com",api:"Google Cloud Console: فعّل YouTube Data API v3 واعمل OAuth client. الرفع بيحتاج تدقيق (audit) وإلا الفيديوهات بتتحول خاصة.",portal:"https://console.cloud.google.com"},
+{id:"tt",n:"تيك توك",e:"🎵",max:2200,url:()=>"https://www.tiktok.com/tiktokstudio/upload",api:"TikTok for Developers: Content Posting API محتاجة موافقة على التطبيق (ممكن تاخد أيام) والفيديوهات قبل التدقيق بتبقى خاصة.",portal:"https://developers.tiktok.com"},
+{id:"li",n:"لينكدإن",e:"💼",max:3000,url:(t,l)=>"https://www.linkedin.com/feed/?shareActive=true&text="+encodeURIComponent(t+(l?"\n"+l:"")),api:"LinkedIn Developers: اعمل تطبيق وفعّل Share on LinkedIn (w_member_social). المنتج ده بيتفعل بسرعة نسبيًا للحساب الشخصي.",portal:"https://developer.linkedin.com"},
+{id:"tg",n:"تيليجرام",e:"✈️",max:4096,url:(t,l)=>"https://t.me/share/url?url="+encodeURIComponent(l||" ")+"&text="+encodeURIComponent(t),api:"أسهل منصة: اعمل بوت من @BotFather وضيفه أدمن في قناتك. مفيش موافقات. التوكن يتبعت بخزنة آمنة.",portal:"https://t.me/BotFather"},
+{id:"th",n:"ثريدز",e:"🧵",max:500,url:(t,l)=>"https://www.threads.net/intent/post?text="+encodeURIComponent(t+(l?" "+l:"")),api:"Meta for Developers: Threads API بنفس تطبيق ميتا مع صلاحية threads_content_publish.",portal:"https://developers.facebook.com"},
+{id:"rd",n:"ريديت",e:"👽",max:40000,title:300,url:(t,l,ti)=>"https://www.reddit.com/submit?title="+encodeURIComponent(ti||t.slice(0,100))+(l?"&url="+encodeURIComponent(l):"&text="+encodeURIComponent(t)),api:"reddit.com/prefs/apps: اعمل app نوع script/web. شوف قواعد كل subreddit قبل النشر.",portal:"https://www.reddit.com/prefs/apps"},
+{id:"pn",n:"بنترست",e:"📌",max:500,title:100,url:(t,l,ti)=>"https://www.pinterest.com/pin/create/button/?url="+encodeURIComponent(l||"")+"&description="+encodeURIComponent(t),api:"Pinterest Developers: طلب تطبيق وموافقة قبل ما تخرج من وضع Trial.",portal:"https://developers.pinterest.com"},
+{id:"sc",n:"سناب شات",e:"👻",max:250,url:()=>"https://web.snapchat.com",api:"Snap Kit: مفيش نشر تلقائي مناسب لحساب شخصي، الرفع يدوي من التطبيق.",portal:"https://kit.snapchat.com"}
+];
+const $=s=>document.querySelector(s),L=k=>JSON.parse(localStorage.getItem(k)||"null");
+let sel=new Set(L("sel")||["x","fb","yt","tt"]),posts=L("posts")||[],conn=L("conn")||{};
+const save=()=>{localStorage.setItem("sel",JSON.stringify([...sel]));localStorage.setItem("posts",JSON.stringify(posts));localStorage.setItem("conn",JSON.stringify(conn))};
+function build(p,id){const t=$("#txt").value.trim(),tags=$("#tags").value.split(/[,،\s]+/).filter(Boolean).map(x=>"#"+x.replace(/^#/,"")).join(" ");return (t+(tags?"\n\n"+tags:""))}
+function pls(){$("#pls").innerHTML=P.map(p=>`<div class="pl ${sel.has(p.id)?"sel":""}" data-id="${p.id}">${p.e} ${p.n}</div>`).join("");
+document.querySelectorAll(".pl").forEach(e=>e.onclick=()=>{sel.has(e.dataset.id)?sel.delete(e.dataset.id):sel.add(e.dataset.id);save();pls()})}
+function cardFor(p,text,link,title){const over=text.length>p.max;
+return `<div class="card"><b>${p.e} ${p.n}</b> <span class="cnt ${over?"over":""}">${text.length}/${p.max}</span>${over?' <span class="chip warn">أطول من الحد</span>':""}<pre>${esc(text)}</pre>
+<div class="row"><button class="sec" onclick="cp(this,'${p.id}')">📋 انسخ</button><button onclick="go('${p.id}')">🚀 انشر</button></div></div>`}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+window.cp=(b,id)=>{navigator.clipboard.writeText(build()).then(()=>{b.textContent="✅ اتنسخ"})}
+window.go=id=>{const p=P.find(x=>x.id===id);navigator.clipboard&&navigator.clipboard.writeText(build()).catch(()=>{});window.open(p.url(build(),$("#link").value.trim(),$("#title").value.trim()),"_blank")}
+$("#preview").onclick=()=>{const t=build();$("#prev").innerHTML=[...sel].map(id=>{const p=P.find(x=>x.id===id);return cardFor(p,t)}).join("")||"<div class='card'>اختار منصة.</div>"}
+$("#save").onclick=()=>{if(!$("#txt").value.trim()){alert("اكتب النص الأول");return}
+posts.push({id:Date.now(),text:$("#txt").value,title:$("#title").value,link:$("#link").value,tags:$("#tags").value,when:$("#when").value,pl:[...sel],done:[]});save();$("#txt").value="";renderQ();show("queue")}
+function renderQ(){const s=[...posts].sort((a,b)=>(a.when||"9").localeCompare(b.when||"9"));
+$("#qlist").innerHTML=s.map(p=>{const due=p.when&&new Date(p.when)<=new Date();return `<div class="card"><div class="row"><span class="chip ${due?"warn":""}">${p.when?(due?"⏰ جه ميعاده: ":"🗓️ ")+p.when.replace("T"," "):"بدون موعد"}</span></div><pre>${esc(p.text)}</pre>
+<div class="row">${p.pl.map(id=>{const q=P.find(x=>x.id===id);const d=p.done.includes(id);return `<button class="${d?"sec":""}" onclick="pub(${p.id},'${id}')">${d?"✅":q.e} ${q.n}</button>`}).join("")}<button class="sec" onclick="del(${p.id})">🗑️</button></div></div>`}).join("")||"<div class='card'>الجدول فاضي.</div>"}
+window.pub=(i,id)=>{const p=posts.find(x=>x.id===i),q=P.find(x=>x.id===id);const tags=p.tags.split(/[,،\s]+/).filter(Boolean).map(x=>"#"+x.replace(/^#/,"")).join(" ");const t=p.text+(tags?"\n\n"+tags:"");navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});window.open(q.url(t,p.link,p.title),"_blank");if(!p.done.includes(id))p.done.push(id);save();renderQ()}
+window.del=i=>{posts=posts.filter(x=>x.id!==i);save();renderQ()}
+function renderA(){$("#acc").innerHTML=P.map(p=>`<div class="card"><b>${p.e} ${p.n}</b> <span class="chip ${conn[p.id]?"ok":""}">${conn[p.id]?"مربوط (علامة عندي)":"النشر بزر الشاشة الرسمية"}</span>
+<p><small>${p.api}</small></p><div class="row"><a class="btn sec" target="_blank" rel="noopener" href="${p.portal}">بوابة المطوّرين</a><button class="sec" onclick="tog('${p.id}')">${conn[p.id]?"شيل العلامة":"علّم إني ربطته"}</button></div></div>`).join("")}
+window.tog=id=>{conn[id]=!conn[id];save();renderA()}
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({posts,conn,sel:[...sel]})]));a.download="social-hub-backup.json";a.click()}
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);posts=d.posts||[];conn=d.conn||{};sel=new Set(d.sel||[]);save();pls();renderQ();renderA()})}
+function show(t){["compose","queue","accounts","help"].forEach(x=>$("#"+x).classList.toggle("hide",x!==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("sec",b.dataset.t!==t))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+pls();renderQ();renderA();
+</script>
+</body></html>
